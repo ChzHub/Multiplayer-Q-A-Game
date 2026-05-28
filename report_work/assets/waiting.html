@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MazGame</title><style>/* Global reset & base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+/* Navbar */
+.navbar {
+  height: 64px;
+  background: #111827;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 32px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Container & card layout */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card {
+  max-width: 480px;
+  margin: 40px auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Form elements */
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+}
+
+/* Button styles */
+button,
+.button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #059669;
+}
+
+.danger {
+  background: #dc2626;
+}
+
+/* Alerts & warnings */
+.alert {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* QR code & tables */
+.qr {
+  width: 180px;
+  height: 180px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #f9fafb;
+}
+
+/* Option selector */
+.option {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.option input {
+  width: auto;
+  margin-right: 10px;
+}
+
+/* Game page 3-column layout */
+.game-page {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 18px;
+}
+
+/* Game board */
+.board {
+  background: linear-gradient(135deg, #fff, #e0f2fe);
+}
+
+/* Timer */
+#timer {
+  font-size: 24px;
+  font-weight: bold;
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .game-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shake animation */
+.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+/* Utility */
+.hidden {
+  display: none;
+}
+
+/* Dice display */
+.dice-display {
+  width: 72px;
+  height: 72px;
+  margin: 14px 0;
+  border: 2px solid #1f2937;
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08), 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.dice-display.rolling {
+  animation: dice-roll 0.18s ease-in-out;
+}
+
+/* Question card */
+.question-card {
+  min-height: 260px;
+}
+
+/* Dice roll keyframes */
+@keyframes dice-roll {
+  0% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) rotate(18deg) scale(1.06);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}</style></head><body><header class="navbar"><a class="logo" href="/home">MazGame</a><span>Welcome, Host User (host)</span><a href="/logout">Logout</a></header><main class="container"><div class="card waiting-room" data-room="PYTHON"><h1>Waiting Room</h1><h2>Room Code: PYTHON</h2><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAYAAAB1PADUAAAAAklEQVR4AewaftIAAAS/SURBVO3BQY4jRxAEwfAC//9l1xzzVECjk6PVKszwR6qWnFQtOqladFK16KRq0UnVopOqRSdVi06qFp1ULTqpWnRSteikatFJ1aKTqkUnVYs+eQnIb1JzA+RGzQTkRs0NkEnNDZAbNROQ36TmjZOqRSdVi06qFn2yTM0mIG+omYBMap4AcgPkRs0E5Ak1m4BsOqladFK16KRq0SdfBuQJNU8AmdRMQN4AcqPmBsgEZBOQJ9R800nVopOqRSdViz75y6l5AsgbQCY1E5BJzd/kpGrRSdWik6pFn/xlgExqboBMaiYgk5oJyA2Q/5OTqkUnVYtOqhZ98mVqfpOaGyCTmieAPKHmm9T8SU6qFp1ULTqpWvTJMiB/EiCTmgnIpOZGzQRkUjMBmdRMQCY1N0D+ZCdVi06qFp1ULcIf+Q8DMqn5TUAmNf9nJ1WLTqoWnVQtwh95AcikZgKySc0mIN+k5gbIpGYCsknNN51ULTqpWnRSteiTL1PzBJBJzRtAJjWTmgnIpOYGyA2QGzUTkDfUPAFkUvPGSdWik6pFJ1WLPvkyIDdqJjUTkEnNBGRSM6l5Qs0NkCfUbFIzAXlDzaaTqkUnVYtOqhZ9sgzIG0AmNU8AmdRMQCY1N0AmNROQSc0mNROQSc0TQCY1m06qFp1ULTqpWoQ/sgjIpOYGyCY1TwB5Qs0NkEnNDZBJzRtAbtR800nVopOqRSdViz5ZpmYCMqm5UXMDZFIzAdmk5g0gN2omIG+omYDcAJnUvHFSteikatFJ1aJPXgIyqZnUPAHkRs0Tap4AMgG5UTOpeUPNBOSb1Gw6qVp0UrXopGrRJy+pmYBMaiYgN2pugDwB5Ak1TwCZ1HyTmgnIjZoJyKRm00nVopOqRSdVi/BHXgAyqbkBMqmZgNyoeQPIpGYCcqPmBsiNmgnIpGYTkEnNN51ULTqpWnRSteiTfxmQSc0NkBs1E5BJzQRkUnMD5A0gk5obIN8EZFLzxknVopOqRSdViz75ZWomIDdAJjU3QCY1TwDZpOYGyI2aCcikZgLyhJpNJ1WLTqoWnVQt+uSXAXlCzRtAJjU3aiYgk5oJyKTmBsik5gbIpGYCMqm5ATKp2XRSteikatFJ1aJPvgzIjZoJyBNqbtS8oeZGzRNqJiBPAHkCyA2QSc0bJ1WLTqoWnVQtwh/5DwMyqZmATGomIDdqJiA3am6A3Kh5AsgmNW+cVC06qVp0UrXok5eA/CY1k5ongExqJiATkBs1N0DeADKpeUPNN51ULTqpWnRSteiTZWo2AbkB8k1qJiBvqJmA3Kh5Q81vOqladFK16KRq0SdfBuQJNW+ouQFyo2YCMql5Qs0TQN5QMwF5Qs0bJ1WLTqoWnVQt+uQvB2RScwNkUjMBeULNE2reAPJvOqladFK16KRq0Sd/OTVvALlRcwNkUvMEkCfU3ACZ1Gw6qVp0UrXopGrRJ1+m5pvUfJOaCcgEZFIzqZmAPKFmAjKpmYBMan7TSdWik6pFJ1WLPlkG5DcBeULNE0A2qbkBMql5Qs0EZFLzTSdVi06qFp1ULcIfqVpyUrXopGrRSdWik6pFJ1WLTqoWnVQtOqladFK16KRq0UnVopOqRSdVi06qFp1ULfoHeCgwLYvAPd4AAAAASUVORK5CYII=" alt="QR Code"><h3>Members</h3><ul id="members"><li>Host User - active</li><li>Player Two - active</li></ul><a class="button" href="/room/PYTHON/questions">Select Question Bank</a><form method="post" action="/room/PYTHON/start"><button type="submit">Start Game</button></form><form id="exitForm" method="post" action="/room/PYTHON/exit"><button class="danger" type="button" onclick="confirmExit()">Exit Room</button></form></div><script src="/socket.io/socket.io.js"></script><script src="/javascripts/waiting.js"></script></main></body></html>

@@ -1,0 +1,27 @@
+extends layout
+block content
+  .card
+    h1 Question Bank
+    p Select one topic as the question bank for this room. The game will use up to 10 questions.
+    form(method='post', action=`/room/${roomCode}/questions`)
+      label.option
+        input(type='radio', name='topic', value='__all__', checked=selectedTopic === '__all__')
+        | All topics
+      each topic in topics
+        label.option
+          input(type='radio', name='topic', value=topic.topic, checked=selectedTopic === topic.topic)
+          | #{topic.topic} (#{topic.questionCount})
+      button(type='submit') Save Question Bank
+    table
+      tr
+        th ID
+        th Difficulty
+        th Topic
+        th Content
+      each q in questions
+        tr
+          td= q.questionID
+          td= q.difficulty
+          td= q.topic
+          td= q.content
+    a.button(href=`/room/${roomCode}/waiting`) Back to Waiting Room

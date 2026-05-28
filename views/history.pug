@@ -1,0 +1,21 @@
+extends layout
+block content
+  .card
+    h1 Answer History
+    if records.length
+      table
+        tr
+          th Session
+          th Ranking
+          th Score
+          th Position
+          th Accuracy
+        each r in records
+          tr
+            td= r.sessionID
+            td= r.ranking
+            td= r.finalScore
+            td= r.finalPosition
+            td #{r.finalAccuracy}%
+    else
+      p No completed game history.

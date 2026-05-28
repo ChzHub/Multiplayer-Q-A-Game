@@ -1,0 +1,45 @@
+extends layout
+block content
+  .game-page(data-room=session.roomCode)
+    .card.board
+      h1 Game and Answer Page
+      p Round: #[span#roundValue #{session.currentRound}] / #[span#totalQuestion #{session.totalQuestion}]
+      p Your Position: #[span#position #{player.position}]
+      p Accuracy: #{player.accuracy}%
+      p Time Left: #[span#timer --]
+      .dice-display#diceDisplay 1
+      label(for='difficultyInput') Difficulty
+      input#difficultyInput(type='number', min='1', max='6', value='1')
+      button#diceBtn(type='button') Roll Dice
+      button#difficultyBtn.secondary(type='button') Use Difficulty
+      p Dice: #[span#diceValue --]
+      form#gameExitForm(method='post', action=`/room/${session.roomCode}/exit`)
+        button#exitGameBtn.danger(type='button') Exit Room
+    .card.question-card
+      h2 Question
+      p#questionPlaceholder Roll the dice or enter a difficulty to load your question.
+      form#answerForm.hidden(method='post', action='/answer/submit')
+        input(type='hidden', name='sessionID', value=session.sessionID)
+        input(type='hidden', name='playerID', value=player.playerID)
+        input#questionInput(type='hidden', name='questionID')
+        input#diceInput(type='hidden', name='dice')
+        input#timeoutInput(type='hidden', name='timeout', value='false')
+        p#questionText
+        #options
+        button(type='submit') Submit Answer
+    .card
+      h2 Real-time Leaderboard
+      table#leaderboard
+        tr
+          th Player
+          th Position
+          th Score
+          th Accuracy
+        each item in leaderboard
+          tr
+            td= item.username
+            td= item.position
+            td= item.score
+            td= item.accuracy
+  script(src='/socket.io/socket.io.js')
+  script(src='/javascripts/game.js')

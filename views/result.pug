@@ -1,0 +1,19 @@
+extends layout
+block content
+  .card
+    h1 Game Result
+    table
+      tr
+        th Ranking
+        th Player
+        th Final Position
+        th Final Score
+        th Accuracy
+      each r in results
+        tr
+          td= r.ranking
+          td= r.username
+          td= r.finalPosition
+          td= r.finalScore
+          td #{r.finalAccuracy}%
+    a.button(href='/home') Back Home

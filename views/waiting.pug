@@ -1,0 +1,18 @@
+extends layout
+block content
+  .card.waiting-room(data-room=room.roomCode)
+    h1 Waiting Room
+    h2 Room Code: #{room.roomCode}
+    img.qr(src=qr, alt='QR Code')
+    h3 Members
+    ul#members
+      each p in players
+        li #{p.username} - #{p.status}
+    if user && user.userID === room.hostID
+      a.button(href=`/room/${room.roomCode}/questions`) Select Question Bank
+      form(method='post', action=`/room/${room.roomCode}/start`)
+        button(type='submit') Start Game
+    form#exitForm(method='post', action=`/room/${room.roomCode}/exit`)
+      button.danger(type='button', onclick='confirmExit()') Exit Room
+  script(src='/socket.io/socket.io.js')
+  script(src='/javascripts/waiting.js')

@@ -1,0 +1,13 @@
+extends layout
+block content
+  .grid
+    .card
+      h1 Main Page
+      p Game rules: join a room, roll a dice, answer one question, and move on the board. Correct answers move forward. Wrong answers move back one step. Timeout means no movement.
+      form(method='post', action='/room/join')
+        label Room Code
+        input(type='text', name='roomCode', pattern='[A-Za-z0-9]{4,20}', required)
+        button(type='submit') Join Room
+      form(method='post', action='/room/create')
+        button.secondary(type='submit') Create Room
+      a.button(href='/history') View Answer History

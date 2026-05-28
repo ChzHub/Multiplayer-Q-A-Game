@@ -1,0 +1,12 @@
+extends layout
+block content
+  .card.auth-card
+    h1 Login
+    form(method='post', action='/login')
+      label Email
+      input(type='email', name='email', required)
+      label Password
+      input(type='password', name='password', required)
+      button(type='submit') Login
+    p No account? 
+      a(href='/register') Register here
